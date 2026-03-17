@@ -22,6 +22,8 @@ namespace Analyzer
         public static bool showIcon = true;
         public static bool longFormNames = false;
         public static bool disableThreadedPatching = false;
+        public static int httpServerPort = 9823;
+        public static bool httpServerAutoStart = true;
         public static HashSet<string> SavedPatches_Tick;
         public static HashSet<string> SavedPatches_Update;
 
@@ -50,6 +52,8 @@ namespace Analyzer
             Scribe_Values.Look(ref showIcon, "showMainTabIcon", true);
             Scribe_Values.Look(ref longFormNames, "longFormNames", false);
             Scribe_Values.Look(ref disableThreadedPatching, "disableThreadedPatching", false);
+            Scribe_Values.Look(ref httpServerPort, "httpServerPort", 9823);
+            Scribe_Values.Look(ref httpServerAutoStart, "httpServerAutoStart", true);
 
             Scribe_Collections.Look(ref SavedPatches_Update, "SavedPatches_Update");
             Scribe_Collections.Look(ref SavedPatches_Tick, "SavedPatches_Tick");

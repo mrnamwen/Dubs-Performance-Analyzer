@@ -94,6 +94,12 @@ namespace Analyzer
                         prefix: new HarmonyMethod(typeof(DebugLogenabler), nameof(DebugLogenabler.DebugKeysPatch)));
                 }
 
+                // Start the HTTP server for external tool integration (e.g. Claude Code)
+                if (Settings.httpServerAutoStart)
+                {
+                    ProfileHttpServer.Start();
+                }
+
 #if DEBUG
                 ThreadSafeLogger.Warning("==========================================================================");
                 ThreadSafeLogger.Warning("                          Analyzer Running In Debug Mode                  ");

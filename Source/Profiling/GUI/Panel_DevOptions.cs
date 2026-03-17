@@ -43,6 +43,35 @@ namespace Analyzer.Profiling
 			}
 			DubGUI.Checkbox(Strings.settings_disable_threading, listing, ref Settings.disableThreadedPatching);
 
+			listing.GapLine();
+			DubGUI.CenterText(() => listing.Label("HTTP Server (for Claude Code / external tools)"));
+			listing.Gap(4);
+			DubGUI.Checkbox("Auto-start HTTP server", listing, ref Settings.httpServerAutoStart);
+
+			var portRect = listing.GetRect(Text.LineHeight);
+			var portLabel = "HTTP server port: ";
+			var portLabelWidth = portLabel.GetWidthCached() + 5f;
+			Widgets.Label(portRect.LeftPartPixels(portLabelWidth), portLabel);
+			var portFieldRect = portRect;
+			portFieldRect.x += portLabelWidth;
+			portFieldRect.width = 80f;
+			string portStr = Settings.httpServerPort.ToString();
+			Widgets.TextFieldNumeric(portFieldRect, ref Settings.httpServerPort, ref portStr, 1024, 65535);
+
+			var toggleRect = listing.GetRect(30f);
+			if (ProfileHttpServer.IsRunning)
+			{
+				if (Widgets.ButtonText(toggleRect.LeftPartPixels(200f), "Stop HTTP Server"))
+					ProfileHttpServer.Stop();
+				Widgets.Label(new Rect(toggleRect.x + 210f, toggleRect.y, 300f, 30f), $"Running on http://localhost:{Settings.httpServerPort}/");
+			}
+			else
+			{
+				if (Widgets.ButtonText(toggleRect.LeftPartPixels(200f), "Start HTTP Server"))
+					ProfileHttpServer.Start();
+			}
+			listing.GapLine();
+
 			var s = Strings.settings_disable_cleanup;
 			var rect = listing.GetRect(Text.LineHeight);
 			DubGUI.Checkbox(rect, s, ref Settings.disableCleanup);

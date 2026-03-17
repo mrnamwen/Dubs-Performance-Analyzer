@@ -204,6 +204,9 @@ namespace Analyzer.Profiling
             {
                 CurrentlyCleaningUp = true;
 
+                // Stop the HTTP server if it's running
+                ProfileHttpServer.Stop();
+
                 // unpatch all methods
                 Modbase.Harmony.UnpatchAll(Modbase.Harmony.Id);
 
